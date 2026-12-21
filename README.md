@@ -1,3 +1,15 @@
+# Nothing X · Umbra
+
+A personal build of [Nothing X for Mac and Windows](https://github.com/yashraut362/nothing-x-mac) by Yash Raut, restyled with the look of [Umbra](https://github.com/larpq/umbra): a pure black panel, glass tiles, liquid motion and a choice of accent colours.
+
+**[Download the latest release](https://github.com/larpq/nothing-x-umbra/releases/latest)**
+
+The theme lives in `web/styles.umbra.css` and `web/ui/umbra.js`. Remove `data-theme="umbra"` from `web/index.html` to get the original look back.
+
+The original README follows.
+
+---
+
 <p align="center">
   <img src="src-tauri/icons/icon-1024.png" width="128" height="128" alt="Nothing X icon">
 </p>
