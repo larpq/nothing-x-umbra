@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="umbra">
   <head>
     <meta charset="UTF-8" />
     <title>Nothing X Mac</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="styles.windows.css" />
+    <link rel="stylesheet" href="styles.umbra.css" />
+    <script src="ui/umbra.js"></script>
   </head>
   <body>
     <div id="panel" class="panel">
@@ -170,6 +172,19 @@
           <div class="qs-find-buttons">
             <button class="qs-find-btn" data-side="left">Left</button>
             <button class="qs-find-btn" data-side="right">Right</button>
+          </div>
+        </div>
+
+        <!-- Umbra theme accent (see ui/umbra.js) -->
+        <div class="u-accent-row">
+          <span>Accent</span>
+          <div class="u-swatches" role="radiogroup" aria-label="Accent colour">
+            <button class="u-swatch" data-accent="white" role="radio" title="White" style="background:#fff"></button>
+            <button class="u-swatch" data-accent="ice" role="radio" title="Ice" style="background:#9ad8ff"></button>
+            <button class="u-swatch" data-accent="violet" role="radio" title="Violet" style="background:#c4b2ff"></button>
+            <button class="u-swatch" data-accent="rose" role="radio" title="Rose" style="background:#ffb3c7"></button>
+            <button class="u-swatch" data-accent="mint" role="radio" title="Mint" style="background:#a6f5d2"></button>
+            <button class="u-swatch" data-accent="amber" role="radio" title="Amber" style="background:#ffd98a"></button>
           </div>
         </div>
 

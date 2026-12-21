@@ -103,11 +103,15 @@ function renderAppVersion(appVersion) {
 
 function applyPlatform(platform, appName) {
   document.documentElement.dataset.platform = platform;
+  // The Umbra theme (styles.umbra.css) replaces the native Windows 11 look,
+  // so both platforms get the same black panel with the header buttons on top.
+  const umbra = document.documentElement.dataset.theme === 'umbra';
+  if (umbra) document.querySelector('link[href="styles.windows.css"]').disabled = true;
   document.title = appName;
   for (const attr of ['title', 'aria-label']) $('#quit').setAttribute(attr, `Quit ${appName}`);
 
   // Windows flyouts keep their buttons in a bar along the bottom.
-  if (platform === 'windows') $('#view-main footer').append($('.header-actions'));
+  if (platform === 'windows' && !umbra) $('#view-main footer').append($('.header-actions'));
 }
 
 async function main() {
