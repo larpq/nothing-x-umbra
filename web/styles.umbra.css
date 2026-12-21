@@ -285,12 +285,78 @@ html[data-theme="umbra"][data-accent="amber"] { --u-accent: #ffd98a; --u-accent-
 [data-theme="umbra"] .checkbox:checked { background: var(--u-accent); box-shadow: 0 0 8px var(--u-accent-glow); }
 [data-theme="umbra"] .checkbox:checked::after { border-color: var(--u-on-accent); }
 
-/* ---- Footer ---- */
-[data-theme="umbra"] .made-by { color: var(--u-faint); }
-[data-theme="umbra"] .made-by:hover { color: var(--u-dim); }
-[data-theme="umbra"] .made-by .heart { color: var(--u-dim); }
-[data-theme="umbra"] .made-by-name { color: var(--u-dim); }
-[data-theme="umbra"] .made-by.update-available { color: var(--text); }
+/* ---- Footer: only the update notice is left ---- */
+[data-theme="umbra"] .made-by.update-available { color: var(--text); border-top-color: var(--separator); }
+
+
+/* ---- Liquid motion (layers placed by ui/umbra.js) ---- */
+/* A glass lens that flows between hovered items in a group. */
+[data-theme="umbra"] .u-lens,
+[data-theme="umbra"] .u-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform .5s cubic-bezier(.2, 1.3, .3, 1),
+    width .5s cubic-bezier(.2, 1.3, .3, 1),
+    height .5s cubic-bezier(.2, 1.3, .3, 1),
+    border-radius .3s,
+    opacity .25s;
+}
+[data-theme="umbra"] .u-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03) 55%, rgba(255, 255, 255, .06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(255, 255, 255, .05), 0 6px 22px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+/* The selected segment's pill, which glides to the new choice. */
+[data-theme="umbra"] .u-thumb {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 14px rgba(0, 0, 0, .4);
+}
+[data-theme="umbra"] :is(.u-lens, .u-thumb).on { opacity: 1; }
+[data-theme="umbra"] :is(.header-actions, .battery, .options, .segmented, .qs-list, .dual-list, .group) > :not(.u-lens):not(.u-thumb) { position: relative; z-index: 1; }
+/* The lens is the hover now, so items drop their own hover fills. */
+[data-theme="umbra"] :is(.icon-btn, .qs-list-row, .dual-row, .bud.clickable):hover { background: transparent; }
+[data-theme="umbra"] .bud.clickable:hover { border-color: transparent; }
+[data-theme="umbra"] .segmented > .segment[aria-checked="true"] { background: transparent; box-shadow: none; }
+/* Until the thumb is placed, keep the plain highlight. */
+[data-theme="umbra"] .segmented:not(:has(> .u-thumb.on)) > .segment[aria-checked="true"] { background: rgba(255, 255, 255, .12); }
+
+/* Magnetic buttons spring back when the cursor leaves. */
+[data-theme="umbra"] :is(.icon-btn, .option-icon, .bass-toggle, .u-swatch, .qs-find-btn, .qs-icon) {
+  transition-property: background, color, box-shadow, border-color, transform, translate, scale;
+  transition-duration: .25s, .25s, .25s, .2s, .4s, .35s, .45s;
+  transition-timing-function: ease, ease, ease, ease, var(--u-spring), var(--u-spring), cubic-bezier(.2, 1.4, .3, 1);
+}
+
+/* Glass tiles: the rim lights up where the cursor is and the body swells. */
+[data-theme="umbra"] :is(.qs-tile, .bud-card, .qs-find-btn) { position: relative; }
+[data-theme="umbra"] :is(.qs-tile, .bud-card, .qs-find-btn)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(90px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, .55), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .3s;
+}
+[data-theme="umbra"] :is(.qs-tile, .bud-card, .qs-find-btn):hover::before { opacity: 1; }
+[data-theme="umbra"] .qs-tile:hover { transform: translateY(-2px) scale(1.02); }
+
+/* Liquid press: tiles squash a little, then wobble back. */
+[data-theme="umbra"] :is(.qs-tile, .bud-card, .option-icon, .bass-toggle):active { animation: u-squish .5s cubic-bezier(.2, 1.4, .3, 1); }
+@keyframes u-squish {
+  30% { scale: 1.04 .94; }
+  60% { scale: .98 1.02; }
+}
 
 /* ---- Accent picker (Quick Settings, added by ui/umbra.js) ---- */
 .u-accent-row {
@@ -318,6 +384,8 @@ html[data-theme="umbra"][data-accent="amber"] { --u-accent: #ffd98a; --u-accent-
 html:not([data-theme="umbra"]) .u-accent-row { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  [data-theme="umbra"] :is(.u-lens, .u-thumb) { display: none; }
+  [data-theme="umbra"] .segmented > .segment[aria-checked="true"] { background: rgba(255, 255, 255, .12); }
   [data-theme="umbra"] *, [data-theme="umbra"] *::before, [data-theme="umbra"] *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;

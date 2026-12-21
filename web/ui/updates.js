@@ -14,7 +14,7 @@ export function setupUpdates(api) {
 
   function render({ status, version }) {
     const available = status === 'available';
-    credit.hidden = available;
+    if (credit) credit.hidden = available;
     notice.hidden = !available;
     if (available) notice.textContent = `↑ Update available · ${version}`;
   }
@@ -32,7 +32,7 @@ export function setupUpdates(api) {
   }
   observe().catch(() => {}); // Manual checks still work if the listener fails.
 
-  credit.addEventListener('click', () => api.openAuthor());
+  credit?.addEventListener('click', () => api.openAuthor());
   notice.addEventListener('click', () => {
     api.openUpdateRelease().catch(() => {});
   });
